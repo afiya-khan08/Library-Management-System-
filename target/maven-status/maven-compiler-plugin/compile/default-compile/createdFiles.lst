@@ -1,0 +1,12 @@
+com/library/MainFrame.class
+com/library/SetupAdmin.class
+com/library/Ui.class
+com/library/Ui$1.class
+com/library/LoansPanel.class
+com/library/BooksPanel.class
+com/library/App.class
+com/library/MembersPanel.class
+com/library/Db.class
+com/library/LoginFrame.class
+com/library/PasswordUtil.class
+com/library/AuthService.class
