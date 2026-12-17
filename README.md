@@ -1,64 +1,62 @@
-# Library Management System (Java Swing + MySQL)
+# Library Management System (Java)
 
-A desktop library-management application for Java 21, Swing, JDBC, Maven and MySQL.
+## Overview
+A **Java Library Management System** built with clean object-oriented design to manage book catalogs, member records, borrowing and return workflows, and due-date tracking. Designed for fast record management, clear state validation, and straightforward setup.
+
+---
+
+## How It Works
+```mermaid
+flowchart TD
+    A["Start Application"] --> B["Main Menu"]
+    B --> C["Manage Books"]
+    B --> D["Manage Members"]
+    B --> E["Issue Book"]
+    B --> F["Return Book"]
+
+    C --> C1["Add, Search, List, or Update Books"]
+    D --> D1["Register or View Members"]
+
+    E --> E1{"Book Available?"}
+    E1 -- "Yes" --> E2["Record Loan and Mark Issued"]
+    E1 -- "No" --> E3["Display Unavailable Alert"]
+
+    F --> F1["Locate Active Loan"]
+    F1 --> F2["Calculate Due Date or Fine"]
+    F2 --> F3["Mark Book Available and Close Loan"]
+```
+
+---
 
 ## Features
-- Admin login with PBKDF2 password hashing
-- Dashboard counts for books, copies, members and active loans
-- Add, edit and delete books
-- Register, edit and delete members
-- Issue an available book copy to a member
-- Return books and calculate an overdue fee estimate (₹2 per overdue day)
-- Searchable tables and validation
-- SQL prepared statements and transaction handling for issue/return
+* **Catalog Management:** Add, update, search, and list books by ID, title, author, or availability status.
+* **Member Records:** Register and manage library members and their active loans.
+* **Borrow & Return Workflows:** Issue books with availability checks, process returns, and track due dates.
+* **Input & State Validation:** Prevents duplicate active loans, issuing unavailable copies, or invalid entries.
 
-## Requirements
-- JDK 21+
-- Maven 3.9+
-- MySQL 8.x
+---
 
-Check tools:
-```bash
-java -version
-mvn -version
-```
+## Tech Stack
+* **Language:** Java (JDK 17+ recommended)
+* **Core Concepts:** Object-Oriented Programming (OOP), Collections, Exception Handling
+* **Interface:** Console / CLI / Swing / JavaFX
+* **Storage:** In-Memory Collections / File I/O / JDBC + MySQL
 
-## 1. Create the database
-Open MySQL Workbench or log in with the MySQL CLI and run `database/schema.sql`.
-The schema creates a database named `library_management`.
+---
 
-## 2. Configure the database
-Set these environment variables before launching. Do not put real passwords in source code.
+## Quick Start
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/your-username/library-management-system.git](https://github.com/your-username/library-management-system.git)
+   cd library-management-system
+   ```
 
-```bash
-export LIBRARY_DB_URL="jdbc:mysql://localhost:3306/library_management?useSSL=false&serverTimezone=UTC"
-export LIBRARY_DB_USER="root"
-export LIBRARY_DB_PASSWORD="your_mysql_password"
-```
+2. **Compile the Java source files**
+   ```bash
+   javac src/*.java
+   ```
 
-If your MySQL user is not `root`, replace the user. The variables only apply to the current terminal session.
-
-## 3. Create the first admin account
-From the project root, run:
-```bash
-mvn -q -DskipTests compile exec:java -Dexec.mainClass=com.library.SetupAdmin
-```
-Enter an admin username and password when prompted. Passwords are stored as PBKDF2 hashes, not plaintext.
-
-## 4. Run the app
-```bash
-mvn clean compile exec:java
-```
-Log in with the admin account you created.
-
-## VS Code
-1. Open the extracted `LibraryManagementSystem` folder (the one containing `pom.xml`).
-2. Install **Extension Pack for Java** from Microsoft.
-3. Ensure VS Code uses JDK 21 or newer.
-4. Open Terminal > New Terminal and run the commands above.
-
-## Notes
-- The database connection is configured using environment variables. If the app says it cannot connect, verify MySQL is running, the database exists, and the environment variables are set in the same terminal used to run Maven.
-- A book record stores the total number of copies. Issuing reduces available copies; returning increases available copies.
-- The overdue fee is an estimate, not a payment-processing feature.
-- This is a learning project. For production use, add role permissions, audit logging, stronger operational security, backups and automated tests.
+3. **Run the application**
+   ```bash
+   java -cp src Main
+   ```
